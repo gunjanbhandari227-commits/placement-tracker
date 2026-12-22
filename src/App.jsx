@@ -96,7 +96,7 @@
         <ul className = "task-list">
           {tasks.map((task) => (
             <TaskItem
-            key={tasks.id}
+            key={task.id}
             task= {task}
             onToggle={toggleTask}
             onDelete={deleteTask}
