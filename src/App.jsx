@@ -41,7 +41,7 @@
         .then((response) => response.json())
         .then((updatedTask) => {
           const updatedTasks = tasks.map((task) => {
-            if (task.id === id) {
+            if (task._id === id) {
               return updatedTask
             }
             return task
@@ -54,7 +54,7 @@
       fetch(`http://localhost:3000/tasks/${id}`, {
         method: 'DELETE',
       }).then(() => {
-        const remainingTasks = tasks.filter((task) => task.id !== id)
+        const remainingTasks = tasks.filter((task) => task._id !== id)
         setTasks(remainingTasks)
       })
     }
@@ -96,7 +96,7 @@
         <ul className = "task-list">
           {tasks.map((task) => (
             <TaskItem
-            key={task.id}
+            key={task._id}
             task= {task}
             onToggle={toggleTask}
             onDelete={deleteTask}

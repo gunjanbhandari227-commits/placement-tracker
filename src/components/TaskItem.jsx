@@ -4,7 +4,7 @@ function TaskItem({ task, onToggle, onDelete }) {
       <input
         type="checkbox"
         checked={task.completed}
-        onChange={() => onToggle(task.id)}
+        onChange={() => onToggle(task._id)}
       />
 
       <span
@@ -15,7 +15,7 @@ function TaskItem({ task, onToggle, onDelete }) {
         {task.title}
       </span>
 
-      <button onClick={() => onDelete(task.id)}>Delete</button>
+      <button onClick={() => onDelete(task._id)}>Delete</button>
     </li>
   )
 }
