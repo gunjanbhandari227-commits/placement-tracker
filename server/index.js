@@ -7,6 +7,7 @@ const jwt= require('jsonwebtoken')
 const cookieParser= require('cookie-parser')
 const Task= require('./models/Task')
 const User= require('./models/User')
+const Note = require('./models/Note')
 const app = express()
 
 mongoose.connect(process.env.MONGODB_URI)
@@ -226,6 +227,53 @@ app.get('/tasks',requireAuth, async (req, res) => {
     res.json(task)
   } catch (error) {
     res.status(404).json({ message: 'Task not found' })
+  }
+})
+
+
+app.post('/notes', requireAuth, async (req, res) => {
+  try {
+    const { title, content } = req.body
+
+    if (!title || !content || title.trim() === '' || content.trim() === '') {
+      return res.status(400).json({ message: 'Title and content are required' })
+    }
+
+    const newNote = await Note.create({
+      title: title.trim(),
+      content: content.trim(),
+      user: req.user._id,
+    })
+
+    res.status(201).json(newNote)
+  } catch (error) {
+    res.status(500).json({ message: 'Could not create note' })
+  }
+})
+
+app.get('/notes', requireAuth, async (req, res) => {
+  try {
+    const notes = await Note.find({ user: req.user._id }).sort({ createdAt: -1 })
+    res.json(notes)
+  } catch (error) {
+    res.status(500).json({ message: 'Could not load notes' })
+  }
+})
+
+app.delete('/notes/:id', requireAuth, async (req, res) => {
+  try {
+    const deletedNote = await Note.findOneAndDelete({
+      _id: req.params.id,
+      user: req.user._id,
+    })
+
+    if (!deletedNote) {
+      return res.status(404).json({ message: 'Note not found' })
+    }
+
+    res.json({ message: 'Note deleted' })
+  } catch (error) {
+    res.status(404).json({ message: 'Note not found' })
   }
 })
 

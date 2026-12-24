@@ -1,16 +1,41 @@
-# React + Vite
+# Placement Preparation Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack web app to track daily preparation tasks and revision notes for internships and placements.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Sign up, login and logout with secure password hashing
+- Each user sees only their own tasks and notes
+- Add, complete and delete daily tasks
+- Progress percentage with a visual progress bar
+- Add and delete revision notes
+- Light and dark mode
+- Data saved permanently in MongoDB
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Frontend: React (Vite), JavaScript, CSS
+- Backend: Node.js, Express
+- Database: MongoDB Atlas with Mongoose
+- Authentication: bcrypt password hashing, JWT in an httpOnly cookie
 
-## Expanding the ESLint configuration
+## How It Works
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+React sends requests to the Express backend. The backend checks the login cookie, then reads or writes data in MongoDB through Mongoose. Tasks and notes are linked to the logged-in user's ID, so users cannot see or change each other's data.
+
+## Run Locally
+
+Backend:
+
+    cd server
+    npm install
+    npm run dev
+
+Frontend (in a new terminal):
+
+    npm install
+    npm run dev
+
+The backend needs a `server/.env` file with `MONGODB_URI` and `JWT_SECRET`. This file is not committed to GitHub.
+
+Frontend runs on http://localhost:5173 and backend on http://localhost:3000.
